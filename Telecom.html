@@ -2214,11 +2214,11 @@ vertical-align: -.125em;
   <li><a href="#professional-disclosure" id="toc-professional-disclosure" class="nav-link" data-scroll-target="#professional-disclosure">3. Professional Disclosure</a></li>
   <li><a href="#data-collection-and-sampling" id="toc-data-collection-and-sampling" class="nav-link" data-scroll-target="#data-collection-and-sampling">4. Data Collection and Sampling</a>
   <ul class="collapse">
-  <li><a href="#data-cleaning-and-preparation" id="toc-data-cleaning-and-preparation" class="nav-link" data-scroll-target="#data-cleaning-and-preparation">3.1 Data Cleaning and Preparation</a></li>
-  <li><a href="#traffic-light-data-quality-dashboard" id="toc-traffic-light-data-quality-dashboard" class="nav-link" data-scroll-target="#traffic-light-data-quality-dashboard">3.2 Traffic-Light Data Quality Dashboard</a></li>
-  <li><a href="#technical-interpretation" id="toc-technical-interpretation" class="nav-link" data-scroll-target="#technical-interpretation">3.2.1 Technical Interpretation</a></li>
-  <li><a href="#plain-language-interpretation" id="toc-plain-language-interpretation" class="nav-link" data-scroll-target="#plain-language-interpretation">3.2.2 Plain-Language Interpretation</a></li>
-  <li><a href="#business-impact" id="toc-business-impact" class="nav-link" data-scroll-target="#business-impact">3.2.3 Business Impact</a></li>
+  <li><a href="#data-cleaning-and-preparation" id="toc-data-cleaning-and-preparation" class="nav-link" data-scroll-target="#data-cleaning-and-preparation">4.1 Data Cleaning and Preparation</a></li>
+  <li><a href="#traffic-light-data-quality-dashboard" id="toc-traffic-light-data-quality-dashboard" class="nav-link" data-scroll-target="#traffic-light-data-quality-dashboard">4.2 Traffic-Light Data Quality Dashboard</a></li>
+  <li><a href="#technical-interpretation" id="toc-technical-interpretation" class="nav-link" data-scroll-target="#technical-interpretation">4.2.1 Technical Interpretation</a></li>
+  <li><a href="#plain-language-interpretation" id="toc-plain-language-interpretation" class="nav-link" data-scroll-target="#plain-language-interpretation">4.2.2 Plain-Language Interpretation</a></li>
+  <li><a href="#business-impact" id="toc-business-impact" class="nav-link" data-scroll-target="#business-impact">4.2.3 Business Impact</a></li>
   </ul></li>
   <li><a href="#data-description" id="toc-data-description" class="nav-link" data-scroll-target="#data-description">5. Data Description</a>
   <ul class="collapse">
@@ -2418,10 +2418,6 @@ vertical-align: -.125em;
 <td>Packet Data Convergence Protocol</td>
 </tr>
 <tr class="even">
-<td>EDA</td>
-<td>Exploratory Data Analysis</td>
-</tr>
-<tr class="odd">
 <td>PRB Usage Rate</td>
 <td>Proportion of radio resource blocks in use (%)</td>
 </tr>
@@ -2455,15 +2451,15 @@ vertical-align: -.125em;
 <p>Overall, the dataset provides a highly representative and business-relevant view of network performance, enabling rigorous analysis of capacity constraints and their impact on user experience.</p>
 <hr>
 <section id="data-cleaning-and-preparation" class="level3">
-<h3 class="anchored" data-anchor-id="data-cleaning-and-preparation">3.1 Data Cleaning and Preparation</h3>
+<h3 class="anchored" data-anchor-id="data-cleaning-and-preparation">4.1 Data Cleaning and Preparation</h3>
 <section id="overview" class="level4">
-<h4 class="anchored" data-anchor-id="overview"><strong>3.1.1 Overview</strong></h4>
+<h4 class="anchored" data-anchor-id="overview"><strong>4.1.1 Overview</strong></h4>
 <p>Before conducting any analysis, the dataset was cleaned and prepared to ensure accuracy, consistency, and suitability for statistical modelling. Real-world telecom data often contains invalid entries, missing values, and formatting inconsistencies that can distort results if not properly addressed.</p>
 <p>In this case, this involved identifying and handling invalid entries such as “/0” and “NIL”, which were treated as missing values. Key KPI variables were then converted into numeric formats to enable statistical analysis. These steps ensured that the dataset was consistent, reliable, and suitable for subsequent analytical techniques.</p>
 <hr>
 </section>
 <section id="data-cleaning-steps" class="level4">
-<h4 class="anchored" data-anchor-id="data-cleaning-steps"><strong>3.1.2 Data Cleaning Steps</strong></h4>
+<h4 class="anchored" data-anchor-id="data-cleaning-steps"><strong>4.1.2 Data Cleaning Steps</strong></h4>
 <p>The following steps were applied:</p>
 <ol type="1">
 <li>Identification and removal of invalid values<br>
@@ -2477,7 +2473,7 @@ vertical-align: -.125em;
 <hr>
 </section>
 <section id="implementation-tidyverse" class="level4">
-<h4 class="anchored" data-anchor-id="implementation-tidyverse"><strong>3.1.3 Implementation (Tidyverse)</strong></h4>
+<h4 class="anchored" data-anchor-id="implementation-tidyverse"><strong>4.1.3 Implementation (Tidyverse)</strong></h4>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -2509,7 +2505,7 @@ vertical-align: -.125em;
 </div>
 </section>
 <section id="before-vs-after-data-cleaning" class="level4">
-<h4 class="anchored" data-anchor-id="before-vs-after-data-cleaning"><strong>3.1.4 Before vs After Data Cleaning</strong></h4>
+<h4 class="anchored" data-anchor-id="before-vs-after-data-cleaning"><strong>4.1.4 Before vs After Data Cleaning</strong></h4>
 <p>To demonstrate the impact of data cleaning, a comparison was performed between the raw dataset and the cleaned dataset.</p>
 <div class="cell">
 <details class="code-fold">
@@ -2554,7 +2550,7 @@ vertical-align: -.125em;
 </section>
 </section>
 <section id="traffic-light-data-quality-dashboard" class="level3">
-<h3 class="anchored" data-anchor-id="traffic-light-data-quality-dashboard">3.2 Traffic-Light Data Quality Dashboard</h3>
+<h3 class="anchored" data-anchor-id="traffic-light-data-quality-dashboard">4.2 Traffic-Light Data Quality Dashboard</h3>
 <p>To provide a more intuitive and executive-friendly assessment of data completeness, a traffic-light system was implemented. Each KPI is classified based on its completeness level:</p>
 <ul>
 <li>🟢 Green: Completeness ≥ 95% (High quality)<br>
@@ -2612,15 +2608,15 @@ vertical-align: -.125em;
 </div>
 </section>
 <section id="technical-interpretation" class="level3">
-<h3 class="anchored" data-anchor-id="technical-interpretation">3.2.1 Technical Interpretation</h3>
+<h3 class="anchored" data-anchor-id="technical-interpretation">4.2.1 Technical Interpretation</h3>
 <p>The traffic-light dashboard provides an intuitive summary of data quality across all variables. - Variables in green indicate high completeness and strong reliability - Variables in amber suggest moderate data quality and should be interpreted with some caution - Variables in red highlight potential data gaps that may impact analytical accuracy</p>
 </section>
 <section id="plain-language-interpretation" class="level3">
-<h3 class="anchored" data-anchor-id="plain-language-interpretation">3.2.2 Plain-Language Interpretation</h3>
+<h3 class="anchored" data-anchor-id="plain-language-interpretation">4.2.2 Plain-Language Interpretation</h3>
 <p>This chart shows how reliable each piece of data is. Most variables fall into the green category, meaning the data is complete and trustworthy. Where variables appear in amber or red, it indicates some missing information, which may slightly affect the accuracy of the results.</p>
 </section>
 <section id="business-impact" class="level3">
-<h3 class="anchored" data-anchor-id="business-impact">3.2.3 Business Impact</h3>
+<h3 class="anchored" data-anchor-id="business-impact">4.2.3 Business Impact</h3>
 <p>Using a traffic-light system enables quick identification of potential data quality risks, allowing decision-makers to assess confidence levels in the analysis. This ensures that strategic decisions are supported by reliable and transparent data.</p>
 <hr>
 </section>
@@ -2704,8 +2700,15 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<p>The KPI reference chart categorises variables into four key groups: - Capacity Metrics: Indicate how heavily network resources are utilised. - Demand Metrics: Reflect the level of traffic and user activity. - Control Channel Metrics: Capture signalling load and scheduling pressure. - Performance Metrics: Represent the user experience.</p>
-<p>The colour coding distinguishes between KPIs where higher values are desirable versus those indicating potential congestion. Capacity and demand-related KPIs are negatively associated with performance when elevated, while throughput and CQI are positively associated with improved user experience.</p>
+<p>The KPI reference chart categorises variables into four key groups:</p>
+<ul>
+<li><strong>Capacity Metrics</strong>: Indicate how heavily network resources are utilised</li>
+<li><strong>Demand Metrics</strong>: Reflect the level of traffic and user activity</li>
+<li><strong>Control Channel Metrics</strong>: Capture signalling load and scheduling pressure.</li>
+<li><strong>Performance Metrics</strong>: Represent the user experience</li>
+<li><strong>Quality Metrics</strong>: Reflect radio conditions and signal strength, which influence overall network performance</li>
+</ul>
+<p>The colour coding distinguishes between KPIs where higher values are desirable and those indicating potential congestion. Capacity and demand-related KPIs are negatively associated with performance when elevated, as increased utilisation reflects pressure on limited network resources. In contrast, performance and quality metrics such as throughput and CQI are positively associated with improved user experience, as higher values indicate better service conditions.</p>
 <p>To enhance interpretability, threshold overlays were introduced to highlight the specific KPI levels at which network performance begins to deteriorate. These thresholds are based on operational experience and industry practice.</p>
 <div class="cell">
 <details class="code-fold">

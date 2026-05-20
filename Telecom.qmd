@@ -62,7 +62,6 @@ The study concludes that analytics-driven capacity planning can improve customer
 | PUCCH | Physical Uplink Control Channel |
 | MCS | Modulation and Coding Scheme |
 | PDCP | Packet Data Convergence Protocol |
-| EDA | Exploratory Data Analysis |
 | PRB Usage Rate | Proportion of radio resource blocks in use (%) |
 
 ***
@@ -112,9 +111,9 @@ Overall, the dataset provides a highly representative and business-relevant view
 ***
 
 
-### 3.1 Data Cleaning and Preparation
+### 4.1 Data Cleaning and Preparation
 
-#### **3.1.1 Overview**
+#### **4.1.1 Overview**
 
 Before conducting any analysis, the dataset was cleaned and prepared to ensure accuracy, consistency, and suitability for statistical modelling. Real-world telecom data often contains invalid entries, missing values, and formatting inconsistencies that can distort results if not properly addressed.
 
@@ -123,7 +122,7 @@ In this case, this involved identifying and handling invalid entries such as “
 
 ***
 
-#### **3.1.2 Data Cleaning Steps**
+#### **4.1.2 Data Cleaning Steps**
 
 The following steps were applied:
 
@@ -134,7 +133,7 @@ The following steps were applied:
 
 ***
 
-#### **3.1.3 Implementation (Tidyverse)**
+#### **4.1.3 Implementation (Tidyverse)**
 
 ```{r}
 library(tidyverse)
@@ -163,7 +162,7 @@ data_clean <- data_clean %>%
   drop_na(DL_PRB, DL_Throughput, Traffic, Users, CQI)
 ```
 
-#### **3.1.4 Before vs After Data Cleaning**
+#### **4.1.4 Before vs After Data Cleaning**
 
 To demonstrate the impact of data cleaning, a comparison was performed between the raw dataset and the cleaned dataset.
 
@@ -198,7 +197,7 @@ ggplot(comparison, aes(x = reorder(Variable, Missing_Before))) +
   )
 ```
 
-### 3.2 Traffic-Light Data Quality Dashboard
+### 4.2 Traffic-Light Data Quality Dashboard
 
 To provide a more intuitive and executive-friendly assessment of data completeness, a traffic-light system was implemented. Each KPI is classified based on its completeness level:
 
@@ -244,16 +243,16 @@ ggplot(data_quality, aes(x = reorder(Variable, Completeness), y = Completeness, 
   )
 ```
 
-### 3.2.1 Technical Interpretation
+### 4.2.1 Technical Interpretation
 The traffic-light dashboard provides an intuitive summary of data quality across all variables.
--	Variables in green indicate high completeness and strong reliability
--	Variables in amber suggest moderate data quality and should be interpreted with some caution
--	Variables in red highlight potential data gaps that may impact analytical accuracy
+- Variables in green indicate high completeness and strong reliability
+- Variables in amber suggest moderate data quality and should be interpreted with some caution
+- Variables in red highlight potential data gaps that may impact analytical accuracy
 
-### 3.2.2 Plain-Language Interpretation
+### 4.2.2 Plain-Language Interpretation
 This chart shows how reliable each piece of data is. Most variables fall into the green category, meaning the data is complete and trustworthy. Where variables appear in amber or red, it indicates some missing information, which may slightly affect the accuracy of the results.
 
-### 3.2.3 Business Impact
+### 4.2.3 Business Impact
 Using a traffic-light system enables quick identification of potential data quality risks, allowing decision-makers to assess confidence levels in the analysis. This ensures that strategic decisions are supported by reliable and transparent data.
 
 ***
@@ -330,13 +329,14 @@ ggplot(kpi_reference, aes(x = Category, y = fct_reorder(KPI, as.integer(factor(C
 ```
 
 The KPI reference chart categorises variables into four key groups:
--	Capacity Metrics: Indicate how heavily network resources are utilised.
--	Demand Metrics: Reflect the level of traffic and user activity.
--	Control Channel Metrics: Capture signalling load and scheduling pressure.
--	Performance Metrics: Represent the user experience.
 
-The colour coding distinguishes between KPIs where higher values are desirable versus those indicating potential congestion. Capacity and demand-related KPIs are negatively associated with performance when elevated, while throughput and CQI are positively associated with improved user experience.
+- **Capacity Metrics**: Indicate how heavily network resources are utilised
+- **Demand Metrics**: Reflect the level of traffic and user activity
+- **Control Channel Metrics**: Capture signalling load and scheduling pressure.
+- **Performance Metrics**: Represent the user experience
+- **Quality Metrics**: Reflect radio conditions and signal strength, which influence overall network performance	
 
+The colour coding distinguishes between KPIs where higher values are desirable and those indicating potential congestion. Capacity and demand-related KPIs are negatively associated with performance when elevated, as increased utilisation reflects pressure on limited network resources. In contrast, performance and quality metrics such as throughput and CQI are positively associated with improved user experience, as higher values indicate better service conditions.
 
 To enhance interpretability, threshold overlays were introduced to highlight the specific KPI levels at which network performance begins to deteriorate. These thresholds are based on operational experience and industry practice.
 
