@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Babatunde Majekodunmi">
-<meta name="dcterms.date" content="2026-05-19">
+<meta name="dcterms.date" content="2026-05-20">
 
 <title>Optimising LTE Network Performance Through Data Analytics</title>
 <style>
@@ -2257,8 +2257,10 @@ vertical-align: -.125em;
   <li><a href="#analysis---correlation-analysis" id="toc-analysis---correlation-analysis" class="nav-link" data-scroll-target="#analysis---correlation-analysis">9. <strong>Analysis</strong> - Correlation Analysis</a>
   <ul class="collapse">
   <li><a href="#theory-recap-2" id="toc-theory-recap-2" class="nav-link" data-scroll-target="#theory-recap-2"><strong>Theory Recap</strong></a></li>
+  <li><a href="#business-relevance" id="toc-business-relevance" class="nav-link" data-scroll-target="#business-relevance"><strong>Business Relevance</strong></a></li>
   <li><a href="#implementation-tidyverse-3" id="toc-implementation-tidyverse-3" class="nav-link" data-scroll-target="#implementation-tidyverse-3"><strong>Implementation (Tidyverse)</strong></a></li>
   <li><a href="#plain-language-interpretation-4" id="toc-plain-language-interpretation-4" class="nav-link" data-scroll-target="#plain-language-interpretation-4"><strong>Plain-Language Interpretation</strong></a></li>
+  <li><a href="#key-correlations" id="toc-key-correlations" class="nav-link" data-scroll-target="#key-correlations"><strong>Key Correlations</strong></a></li>
   <li><a href="#business-implications" id="toc-business-implications" class="nav-link" data-scroll-target="#business-implications"><strong>Business Implications</strong></a></li>
   </ul></li>
   <li><a href="#analysis---regression-analysis" id="toc-analysis---regression-analysis" class="nav-link" data-scroll-target="#analysis---regression-analysis">10. <strong>Analysis</strong> - Regression Analysis</a>
@@ -2270,6 +2272,7 @@ vertical-align: -.125em;
   <li><a href="#statistical-interpretation" id="toc-statistical-interpretation" class="nav-link" data-scroll-target="#statistical-interpretation"><strong>Statistical Interpretation</strong></a></li>
   <li><a href="#plain-language-interpretation-5" id="toc-plain-language-interpretation-5" class="nav-link" data-scroll-target="#plain-language-interpretation-5"><strong>Plain-Language Interpretation</strong></a></li>
   <li><a href="#business-insight" id="toc-business-insight" class="nav-link" data-scroll-target="#business-insight"><strong>Business Insight</strong></a></li>
+  <li><a href="#model-diagnostics" id="toc-model-diagnostics" class="nav-link" data-scroll-target="#model-diagnostics">Model Diagnostics</a></li>
   <li><a href="#business-interpretation-of-coefficients" id="toc-business-interpretation-of-coefficients" class="nav-link" data-scroll-target="#business-interpretation-of-coefficients"><strong>Business Interpretation of Coefficients</strong></a></li>
   </ul></li>
   <li><a href="#integrated-findings-capacity-stress-framework-integration" id="toc-integrated-findings-capacity-stress-framework-integration" class="nav-link" data-scroll-target="#integrated-findings-capacity-stress-framework-integration">11. Integrated Findings (Capacity Stress Framework Integration)</a>
@@ -2277,6 +2280,7 @@ vertical-align: -.125em;
   <li><a href="#purpose-of-integration" id="toc-purpose-of-integration" class="nav-link" data-scroll-target="#purpose-of-integration"><strong>Purpose of Integration</strong></a></li>
   <li><a href="#integrated-analytical-framework" id="toc-integrated-analytical-framework" class="nav-link" data-scroll-target="#integrated-analytical-framework"><strong>Integrated Analytical Framework</strong></a></li>
   <li><a href="#role-of-the-capacity-stress-framework" id="toc-role-of-the-capacity-stress-framework" class="nav-link" data-scroll-target="#role-of-the-capacity-stress-framework"><strong>Role of the Capacity Stress Framework</strong></a></li>
+  <li><a href="#top-10-worst-performing-sites" id="toc-top-10-worst-performing-sites" class="nav-link" data-scroll-target="#top-10-worst-performing-sites"><strong>Top-10 Worst Performing Sites</strong></a></li>
   <li><a href="#key-integrated-insight" id="toc-key-integrated-insight" class="nav-link" data-scroll-target="#key-integrated-insight">Key Integrated Insight</a></li>
   <li><a href="#single-strategic-recommendation" id="toc-single-strategic-recommendation" class="nav-link" data-scroll-target="#single-strategic-recommendation"><strong>Single Strategic Recommendation</strong></a></li>
   <li><a href="#plain-language-interpretation-6" id="toc-plain-language-interpretation-6" class="nav-link" data-scroll-target="#plain-language-interpretation-6"><strong>Plain-Language Interpretation</strong></a></li>
@@ -2321,7 +2325,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">May 19, 2026</p>
+      <p class="date">May 20, 2026</p>
     </div>
   </div>
   
@@ -3356,7 +3360,10 @@ This suggests that utilisation has a substantial impact on performance, beyond s
 <li><strong>r = 0</strong>: No linear relationship</li>
 </ul>
 <p>Stronger values (closer to -1 or +1) indicate stronger relationships.</p>
-<p>Correlation analysis provides a comprehensive view of how multiple variables interact, allowing for identification of key drivers within a system. ### <strong>Business Relevance</strong></p>
+<p>Correlation analysis provides a comprehensive view of how multiple variables interact, allowing for identification of key drivers within a system.</p>
+</section>
+<section id="business-relevance" class="level3">
+<h3 class="anchored" data-anchor-id="business-relevance"><strong>Business Relevance</strong></h3>
 <p>In telecommunications, network performance is influenced by multiple factors simultaneously, including utilisation, traffic, user load, and radio quality.</p>
 <p>Correlation analysis enables the identification of the most influential variables affecting throughput, helping to prioritise areas for optimisation and investment. It also helps distinguish between primary drivers of congestion and supporting factors, ensuring that decisions are focused on the most impactful metrics.</p>
 </section>
@@ -3394,7 +3401,10 @@ This suggests that utilisation has a substantial impact on performance, beyond s
 <p>The strongest relationship observed is between resource utilisation and throughput, where higher utilisation consistently leads to lower speeds. This indicates that the network is capacity-limited in certain areas.</p>
 <p>Traffic and user load also contribute to performance degradation, reinforcing the idea that increased demand puts pressure on the network.</p>
 <p>At the same time, radio quality (CQI) shows a positive relationship with throughput, meaning that better signal conditions help improve performance. However, this improvement is not sufficient to overcome the negative effects of congestion.</p>
-<p>Overall, the correlation analysis shows that while multiple factors influence performance, capacity utilisation remains the dominant driver, making it the primary focus for optimisation and investment decisions. ### <strong>Key Correlations</strong></p>
+<p>Overall, the correlation analysis shows that while multiple factors influence performance, capacity utilisation remains the dominant driver, making it the primary focus for optimisation and investment decisions.</p>
+</section>
+<section id="key-correlations" class="level3">
+<h3 class="anchored" data-anchor-id="key-correlations"><strong>Key Correlations</strong></h3>
 <p>The strongest relationships observed are:</p>
 <ul>
 <li><p><strong>DL PRB vs DL Throughput (Strong Negative)</strong><br>
@@ -3597,7 +3607,10 @@ Shows that demand contributes to congestion</p></li>
 <h3 class="anchored" data-anchor-id="business-insight"><strong>Business Insight</strong></h3>
 <p>The regression analysis provides a clear and quantifiable basis for decision-making. It shows that small increases in utilisation can lead to measurable declines in customer experience.</p>
 <p>This highlights the importance of proactive capacity management and targeted investment in high-utilisation cells, where improvements will deliver the greatest benefit.</p>
-<p>By focusing on the most constrained areas of the network, operators can maximise the return on investment and ensure consistent service quality across users. ### Model Diagnostics</p>
+<p>By focusing on the most constrained areas of the network, operators can maximise the return on investment and ensure consistent service quality across users.</p>
+</section>
+<section id="model-diagnostics" class="level3">
+<h3 class="anchored" data-anchor-id="model-diagnostics">Model Diagnostics</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -3647,7 +3660,10 @@ Shows that demand contributes to congestion</p></li>
 <h3 class="anchored" data-anchor-id="role-of-the-capacity-stress-framework"><strong>Role of the Capacity Stress Framework</strong></h3>
 <p>Building on these insights, a Capacity Stress Framework was developed to identify cells experiencing simultaneous pressure across multiple KPI dimensions.</p>
 <p>The framework combines thresholds for capacity utilisation, control channel load, and throughput to create a composite indicator of network stress.</p>
-<p>This approach confirms that severe performance degradation occurs not when a single KPI is breached, but when multiple constraints are exceeded simultaneously. As such, congestion is best understood as a multi-dimensional phenomenon requiring a holistic assessment. ### <strong>Top-10 Worst Performing Sites</strong></p>
+<p>This approach confirms that severe performance degradation occurs not when a single KPI is breached, but when multiple constraints are exceeded simultaneously. As such, congestion is best understood as a multi-dimensional phenomenon requiring a holistic assessment.</p>
+</section>
+<section id="top-10-worst-performing-sites" class="level3">
+<h3 class="anchored" data-anchor-id="top-10-worst-performing-sites"><strong>Top-10 Worst Performing Sites</strong></h3>
 <p>To support targeted investment decisions, sites were ranked based on their average Capacity Stress Score. The higher the score, the more severe the congestion and performance degradation.</p>
 <div class="cell">
 <details class="code-fold">
@@ -3778,7 +3794,8 @@ Shows that demand contributes to congestion</p></li>
 <section id="appendix-ai-usage-statement" class="level2">
 <h2 class="anchored" data-anchor-id="appendix-ai-usage-statement">Appendix: AI Usage Statement</h2>
 <p>AI tools, including Posit AI, Grok, Chat-GPT and M365 Copilot (GPT-5 based), were used to assist with structuring the analysis, generating code templates in R (tidyverse), and improving the clarity and academic quality of written sections.</p>
-<p>AI support was primarily applied in formatting the Quarto document, drafting initial versions of code, and refining language for clarity and professional presentation. Posit AI was used particularly within the RStudio environment to fix any code issues that arose during the rendering process. However, all analytical decisions, including the selection of variables, development of the Capacity Stress Framework, interpretation of statistical outputs, and formulation of business recommendations, were made independently by the author (Majekodunmi, B).</p>
+<p>AI support was primarily applied in formatting the Quarto document, drafting initial versions of code, and refining language for clarity and professional presentation.</p>
+<p>Posit AI was used particularly within the RStudio environment to fix any code issues that arose during the rendering process. However, all analytical decisions, including the selection of variables, development of the Capacity Stress Framework, interpretation of statistical outputs, and formulation of business recommendations, were made independently by the author (Majekodunmi, B).</p>
 <p>The interpretation of results, domain-specific insights, and final conclusions reflect the author’s professional expertise in telecommunications network planning and performance analysis.</p>
 </section>
 

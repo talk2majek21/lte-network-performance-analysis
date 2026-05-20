@@ -718,6 +718,7 @@ Correlation analysis measures the strength and direction of the linear relations
 Stronger values (closer to -1 or +1) indicate stronger relationships.
 
 Correlation analysis provides a comprehensive view of how multiple variables interact, allowing for identification of key drivers within a system.
+
 ### **Business Relevance**
 
 In telecommunications, network performance is influenced by multiple factors simultaneously, including utilisation, traffic, user load, and radio quality.
@@ -753,6 +754,7 @@ Traffic and user load also contribute to performance degradation, reinforcing th
 At the same time, radio quality (CQI) shows a positive relationship with throughput, meaning that better signal conditions help improve performance. However, this improvement is not sufficient to overcome the negative effects of congestion.
 
 Overall, the correlation analysis shows that while multiple factors influence performance, capacity utilisation remains the dominant driver, making it the primary focus for optimisation and investment decisions.
+
 ### **Key Correlations**
 
 The strongest relationships observed are:
@@ -864,6 +866,7 @@ The regression analysis provides a clear and quantifiable basis for decision-mak
 This highlights the importance of proactive capacity management and targeted investment in high-utilisation cells, where improvements will deliver the greatest benefit.
 
 By focusing on the most constrained areas of the network, operators can maximise the return on investment and ensure consistent service quality across users.
+
 ### Model Diagnostics
 
 ```{r}
@@ -911,6 +914,7 @@ Building on these insights, a Capacity Stress Framework was developed to identif
 The framework combines thresholds for capacity utilisation, control channel load, and throughput to create a composite indicator of network stress.
 
 This approach confirms that severe performance degradation occurs not when a single KPI is breached, but when multiple constraints are exceeded simultaneously. As such, congestion is best understood as a multi-dimensional phenomenon requiring a holistic assessment.
+
 ### **Top-10 Worst Performing Sites**
 
 To support targeted investment decisions, sites were ranked based on their average Capacity Stress Score. The higher the score, the more severe the congestion and performance degradation.
@@ -1041,6 +1045,7 @@ Wickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L., François, R., Grol
 AI tools, including Posit AI, Grok, Chat-GPT and M365 Copilot (GPT-5 based), were used to assist with structuring the analysis, generating code templates in R (tidyverse), and improving the clarity and academic quality of written sections.
 
 AI support was primarily applied in formatting the Quarto document, drafting initial versions of code, and refining language for clarity and professional presentation. 
+
 Posit AI was used particularly within the RStudio environment to fix any code issues that arose during the rendering process. However, all analytical decisions, including the selection of variables, development of the Capacity Stress Framework, interpretation of statistical outputs, and formulation of business recommendations, were made independently by the author (Majekodunmi, B). 
 
 The interpretation of results, domain-specific insights, and final conclusions reflect the author’s professional expertise in telecommunications network planning and performance analysis.
